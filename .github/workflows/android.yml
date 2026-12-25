@@ -1,4 +1,3 @@
-
 name: Build RuGram APK
 
 on:
@@ -9,7 +8,7 @@ permissions:
 
 jobs:
   build:
-    name: Build RuGram
+    name: Build RuGram Debug
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -46,26 +45,17 @@ jobs:
             "ndk;27.2.12479018" \
             "cmake;3.22.1"
 
-      - name: Check project
+      - name: Build RuGram Debug APK
         run: |
           chmod +x gradlew
-          echo "Checking Media3 submodule..."
-          ls -la TMessagesProj_Modules/media
-          echo "Checking build-logic-settings..."
-          find TMessagesProj_Modules/media -maxdepth 2 -type d
-          java -version
-
-      - name: Build RuGram APK
-        run: |
-          ./gradlew \
-            :TMessagesProj_AppStandalone:assembleAfatStandalone \
+          ./gradlew :TMessagesProj_AppStandalone:assembleAfatDebug \
             --no-daemon \
             --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RuGram-APK
+          name: RuGram-Debug-APK
           path: TMessagesProj_AppStandalone/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 7
