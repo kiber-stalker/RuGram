@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -33,7 +35,7 @@ jobs:
           packages: ''
 
       - name: Accept Android licenses
-        run: yes | sdkmanager --licenses || true
+        run: yes | sdkmanager --licenses
 
       - name: Install Android packages
         run: |
@@ -46,9 +48,11 @@ jobs:
 
       - name: Check project
         run: |
-          ls -la
-          test -f gradlew
           chmod +x gradlew
+          echo "Checking Media3 submodule..."
+          ls -la TMessagesProj_Modules/media
+          echo "Checking build-logic-settings..."
+          find TMessagesProj_Modules/media -maxdepth 2 -type d
           java -version
 
       - name: Build RuGram APK
