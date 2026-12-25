@@ -1123,18 +1123,17 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     private BaseFragment getClientNotActivatedFragment() {
-        // Resuming a mid-login flow - server already chosen, continue where we left off
-        if (LoginActivity.loadCurrentState(false, currentAccount).getInt("currentViewNum", 0) != 0) {
-            return new LoginActivity();
+        // RuGram connects directly to its configured self-hosted server.
+        // Keep an explicit account -> server mapping before LoginActivity starts,
+        // so API credentials, RSA key and DC routing are all applied consistently.
+        if (!OwpengramServers.hasServerForAccount(currentAccount)) {
+            OwpengramServer server = OwpengramServers.owpengramServer();
+            OwpengramServers.setServerForAccount(OwpengramServers.ID_OWPENGRAM, currentAccount);
+            OwpengramServers.applyServerToAccount(server, currentAccount, true);
         }
-        // Adding a second account - skip intro, show server picker directly
-        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            if (a != currentAccount && UserConfig.getInstance(a).isClientActivated()) {
-                return new ServerSelectFragment();
-            }
-        }
-        // Fresh install - show intro; server picker is triggered from "Start Messaging"
-        return new IntroActivity();
+        // Resume an interrupted login or start a fresh phone-number login.
+        // The server chooser and intro server-selection path are intentionally skipped.
+        return new LoginActivity();
     }
 
     public FireworksOverlay getFireworksOverlay() {
