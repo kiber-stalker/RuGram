@@ -2483,6 +2483,24 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         phoneField.setHintText(null);
                         countryState = COUNTRY_STATE_EMPTY;
                     } else {
+                        // RuGram/Gramsrv virtual numbers use the reserved +888 prefix.
+                        // It is intentionally not present in Telegram's public country list.
+                        // Keep the whole prefix and pass the exact digits to auth.sendCode.
+                        if (text.startsWith("888")) {
+                            String subscriberDigits = text.length() > 3 ? text.substring(3) : "";
+                            codeField.setText("888");
+                            currentCountry = null;
+                            setCountryButtonText("+888");
+                            phoneField.setHintText(null);
+                            countryState = COUNTRY_STATE_NOT_SET_OR_VALID;
+                            if (!subscriberDigits.isEmpty()) {
+                                String existingDigits = PhoneFormat.stripExceptNumbers(phoneField.getText().toString());
+                                phoneField.setText(subscriberDigits + existingDigits);
+                                phoneField.setSelection(phoneField.length());
+                            }
+                            ignoreOnTextChange = false;
+                            return;
+                        }
                         CountrySelectActivity.Country country;
                         boolean ok = false;
                         String textToSet = null;
@@ -2685,6 +2703,16 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     }
 
                     ignoreOnPhoneChangePaste = true;
+                    if (str.startsWith("888") && str.length() > 3) {
+                        codeField.setText("888");
+                        ignoreOnTextChange = true;
+                        phoneField.setText(str.substring(3));
+                        ignoreOnTextChange = false;
+                        afterTextChanged(phoneField.getText());
+                        phoneField.setSelection(phoneField.length());
+                        ignoreOnPhoneChangePaste = false;
+                        return;
+                    }
                     for (int i = Math.min(3, str.length()); i >= 0; i--) {
                         String code = str.substring(0, i);
 
