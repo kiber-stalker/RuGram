@@ -129,6 +129,7 @@ import org.telegram.messenger.AuthTokensHelper;
 import org.telegram.messenger.BillingController;
 import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.RuGramLocalTestSession;
 import org.telegram.messenger.CallReceiver;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.Emoji;
@@ -362,6 +363,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private boolean newAccount;
     private boolean syncContacts = true;
     private boolean testBackend = false;
+    private boolean localTestLogin = false;
 
     @ActivityMode
     private int activityMode = MODE_LOGIN;
@@ -3232,6 +3234,23 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 return;
             }
             String phoneNumber = "+" + codeField.getText() + " " + phoneField.getText();
+            if (BuildConfig.DEBUG && activityMode == MODE_LOGIN
+                    && getParentActivity() instanceof LaunchActivity
+                    && !UserConfig.getInstance(currentAccount).isClientActivated()) {
+                String localPhone = PhoneFormat.stripExceptNumbers(codeField.getText().toString() + phoneField.getText().toString());
+                Bundle localParams = new Bundle();
+                localParams.putString("phone", phoneNumber);
+                localParams.putString("ephone", phoneNumber);
+                localParams.putString("phoneFormated", localPhone);
+                localParams.putString("phoneHash", "rugram-local-test");
+                localParams.putInt("timeout", 0);
+                localParams.putInt("nextType", 0);
+                localParams.putInt("length", 5);
+                localParams.putInt("prevType", 0);
+                localTestLogin = true;
+                setPage(VIEW_CODE_SMS, true, localParams, false);
+                return;
+            }
             if (!confirmedNumber) {
                 if (AndroidUtilities.displaySize.x > AndroidUtilities.displaySize.y && !isCustomKeyboardVisible() && sizeNotifierFrameLayout.measureKeyboardHeight() > AndroidUtilities.dp(20)) {
                     keyboardHideCallback = () -> postDelayed(()-> onNextPressed(code), 200);
@@ -5259,6 +5278,37 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
             if (TextUtils.isEmpty(code)) {
                 onFieldError(codeFieldContainer, false);
+                return;
+            }
+
+            if (localTestLogin && BuildConfig.DEBUG && activityMode == MODE_LOGIN) {
+                if (!"12345".equals(code)) {
+                    onFieldError(codeFieldContainer, false);
+                    return;
+                }
+                if (!RuGramLocalTestSession.activate(currentAccount, requestPhone)) {
+                    localTestLogin = false;
+                    needShowAlert(getString(R.string.AppName), "Не удалось создать локальный тестовый профиль. Попробуй освободить аккаунт и повторить.");
+                    return;
+                }
+                localTestLogin = false;
+                animateSuccess(() -> {
+                    Bundle args = new Bundle();
+                    if (getParentActivity() instanceof LaunchActivity) {
+                        if (newAccount) {
+                            ((LaunchActivity) getParentActivity()).switchToAccount(currentAccount, true, obj -> {
+                                MainTabsActivity mainTabsActivity = new MainTabsActivity();
+                                mainTabsActivity.prepareDialogsActivity(args);
+                                return mainTabsActivity;
+                            });
+                            finishFragment();
+                        } else {
+                            MainTabsActivity mainTabsActivity = new MainTabsActivity();
+                            mainTabsActivity.prepareDialogsActivity(args);
+                            presentFragment(mainTabsActivity, true);
+                        }
+                    }
+                });
                 return;
             }
 
