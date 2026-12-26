@@ -386,6 +386,14 @@ public class UserConfig extends BaseController {
                 clientUserId = currentUser.id;
             }
             configLoaded = true;
+            // A Debug-only local profile must never be mistaken for a real account
+            // if the same app data is opened by a Release build.
+            if (!BuildConfig.DEBUG && RuGramLocalTestSession.isStored(currentAccount)) {
+                currentUser = null;
+                clientUserId = 0;
+                getPreferences().edit().remove("user").apply();
+                RuGramLocalTestSession.clear(currentAccount);
+            }
         }
     }
 
@@ -469,6 +477,7 @@ public class UserConfig extends BaseController {
     }
 
     public void clearConfig() {
+        RuGramLocalTestSession.clear(currentAccount);
         getPreferences().edit().clear().apply();
 
         sharingMyLocationUntil = 0;
