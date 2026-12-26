@@ -1131,8 +1131,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             OwpengramServers.setServerForAccount(OwpengramServers.ID_OWPENGRAM, currentAccount);
             OwpengramServers.applyServerToAccount(server, currentAccount, true);
         }
-        // Resume an interrupted login or start a fresh phone-number login.
-        // The server chooser and intro server-selection path are intentionally skipped.
+        // Show the RuGram welcome flow once on a fresh install, then resume
+        // the regular phone-number login on subsequent launches.
+        if (!MessagesController.getGlobalMainSettings().getBoolean("rugram_intro_completed", false)) {
+            return new IntroActivity();
+        }
         return new LoginActivity();
     }
 
