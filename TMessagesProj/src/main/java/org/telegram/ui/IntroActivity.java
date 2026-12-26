@@ -671,7 +671,17 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             headerTextView.setTag(pagerHeaderTag);
             TextView messageTextView = new TextView(container.getContext());
             messageTextView.setTag(pagerMessageTag);
-            final RLottieImageView iconView = OWPG_LOTTIE_ICONS && position < OWPG_ICONS.length ? owpgCreateIcon(container.getContext(), position) : null;
+            final View iconView;
+            if (OWPG_LOTTIE_ICONS && position == 0) {
+                ImageView rugramLogo = new ImageView(container.getContext());
+                rugramLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                rugramLogo.setImageResource(R.drawable.rugram_logo_foreground);
+                iconView = rugramLogo;
+            } else if (OWPG_LOTTIE_ICONS && position < OWPG_ICONS.length) {
+                iconView = owpgCreateIcon(container.getContext(), position);
+            } else {
+                iconView = null;
+            }
 
             FrameLayout frameLayout = new FrameLayout(container.getContext()) {
                 @Override
