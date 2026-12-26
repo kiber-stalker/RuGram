@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">OwpenGram</string>
-    <string name="AppNameBeta">OwpenGram Beta</string>
+    <string name="AppName">RuGram</string>
+    <string name="AppNameBeta">RuGram Beta</string>
     <string name="LanguageName">Español</string>
     <string name="English">Inglés</string>
     <string name="LanguageNameInEnglish">Spanish</string>
@@ -656,10 +656,10 @@
     <string name="AuthAnotherClientOk">Autenticación exitosa</string>
     <string name="AuthAnotherClientDownloadClientUrl">https://owpengram.org/#download</string>
     <string name="AuthAnotherWebClientUrl">https://web.owpengram.org/</string>
-    <string name="AuthAnotherClientInfo1">Descarga OwpenGram en tu computadora desde *owpengram.org*.</string>
-    <string name="AuthAnotherClientInfo2">Inicia OwpenGram Desktop para obtener el código QR.</string>
+    <string name="AuthAnotherClientInfo1">Descarga RuGram en tu computadora desde *owpengram.org*.</string>
+    <string name="AuthAnotherClientInfo2">Inicia RuGram Desktop para obtener el código QR.</string>
     <string name="AuthAnotherClientInfo3">Escanea el código QR para conectar tu cuenta.</string>
-    <string name="AuthAnotherClientUrl">Este código se puede utilizar para permitir que alguien inicie sesión en tu cuenta de OwpenGram.\n\nPara confirmar el inicio de sesión, ve a Ajustes &gt; Dispositivos &gt; Escanear QR y escanea el código.</string>
+    <string name="AuthAnotherClientUrl">Este código se puede utilizar para permitir que alguien inicie sesión en tu cuenta de RuGram.\n\nPara confirmar el inicio de sesión, ve a Ajustes &gt; Dispositivos &gt; Escanear QR y escanea el código.</string>
     <string name="QRCodePermissionNoCameraWithHint">**Telegram** necesita acceso a la cámara para que puedas escanear códigos QR. Toca Ajustes &gt; Permisos, y activa **Cámara**.</string>
     <string name="SetProfilePhoto">Poner foto de perfil</string>
     <string name="AppUpdate">Actualizar Telegram</string>
@@ -1258,15 +1258,15 @@
     <string name="PermissionDrawAboveOtherAppsTitle">Modo imagen en imagen</string>
     <string name="PermissionDrawAboveOtherAppsGroupCallTitle">Superposición del videochat</string>
     <!--Intro view-->
-    <string name="Page1Title">OwpenGram</string>
+    <string name="Page1Title">RuGram</string>
     <string name="Page2Title">Rápido</string>
     <string name="Page3Title">Abierto</string>
     <string name="Page4Title">Privado</string>
     <string name="Page5Title">Tu servidor</string>
     <string name="Page6Title">Todo en uno</string>
     <string name="Page1Message">Tu mensajería. Tu servidor.\n**Tus reglas.**</string>
-    <string name="Page2Message">**OwpenGram** es rápido y ligero,\ncon un protocolo probado.</string>
-    <string name="Page3Message">**OwpenGram** es gratuito y abierto:\nel código de apps y servidor está en GitHub.</string>
+    <string name="Page2Message">**RuGram** es rápido y ligero,\ncon un protocolo probado.</string>
+    <string name="Page3Message">**RuGram** es gratuito y abierto:\nel código de apps y servidor está en GitHub.</string>
     <string name="Page4Message">Tus chats se guardan en el servidor que elijas:\nel tuyo o uno de confianza.</string>
     <string name="Page5Message">Crea tu propio servidor, únete a uno público\no usa tu cuenta de Telegram.</string>
     <string name="Page6Message">Cuentas de distintos servidores,\njuntas en una sola app.</string>
