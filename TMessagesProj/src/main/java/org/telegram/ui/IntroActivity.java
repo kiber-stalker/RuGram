@@ -444,10 +444,15 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 return;
             }
             startPressed = true;
-            presentFragment(new ServerSelectFragment());
-            // Reset so the button works again if the user navigates back from the
-            // server picker (ServerSelectFragment is pushed on top, not finishing intro).
-            startPressed = false;
+
+            // RuGram uses its own server as the only login destination.
+            // Persist the account mapping before LoginActivity initializes networking.
+            org.telegram.owpengram.OwpengramServer server = OwpengramServers.owpengramServer();
+            OwpengramServers.setServerForAccount(server.id, currentAccount);
+            OwpengramServers.applyServerToAccount(server, currentAccount, true);
+
+            presentFragment(new LoginActivity().setIntroView(frameContainerView, startMessagingButton), true);
+            destroyed = true;
         });
 
         bottomPages = new BottomPagesView(context, viewPager, 6);
