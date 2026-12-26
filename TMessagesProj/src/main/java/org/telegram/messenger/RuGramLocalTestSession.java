@@ -72,8 +72,8 @@ public final class RuGramLocalTestSession {
 
             userConfig.syncContacts = false;
             userConfig.setCurrentUser(user);
-            userConfig.setDialogLoadOffset(0, Integer.MAX_VALUE, 0, 0, 0, 0, 0);
-            userConfig.setDialogLoadOffset(1, Integer.MAX_VALUE, 0, 0, 0, 0, 0);
+            userConfig.setDialogsLoadOffset(0, Integer.MAX_VALUE, 0, 0, 0, 0, 0);
+            userConfig.setDialogsLoadOffset(1, Integer.MAX_VALUE, 0, 0, 0, 0, 0);
             userConfig.saveConfig(true);
 
             ArrayList<TLRPC.User> users = new ArrayList<>();
