@@ -114,6 +114,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private TextView switchLanguageTextView;
     private GradientDrawable startMessagingButtonBackground;
     private TextView startMessagingButton;
+    private TextView demoModeTextView;
     private FrameLayout frameLayout2;
     private FrameLayout frameContainerView;
 
@@ -191,6 +192,10 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 y -= dp(30);
                 x = (getMeasuredWidth() - switchLanguageTextView.getMeasuredWidth()) / 2;
                 switchLanguageTextView.layout(x, y - switchLanguageTextView.getMeasuredHeight(), x + switchLanguageTextView.getMeasuredWidth(), y);
+
+                int demoBottom = getMeasuredHeight() - dp(12);
+                x = (getMeasuredWidth() - demoModeTextView.getMeasuredWidth()) / 2;
+                demoModeTextView.layout(x, demoBottom - demoModeTextView.getMeasuredHeight(), x + demoModeTextView.getMeasuredWidth(), demoBottom);
 
                 MarginLayoutParams marginLayoutParams = (MarginLayoutParams) themeFrameLayout.getLayoutParams();
                 int newTopMargin = dp(themeMargin) + (AndroidUtilities.isTablet() ? 0 : AndroidUtilities.statusBarHeight);
@@ -425,6 +430,19 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         switchLanguageTextView.setGravity(Gravity.CENTER);
         switchLanguageTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         frameContainerView.addView(switchLanguageTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 30, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, 0, 0, 20));
+        demoModeTextView = new TextView(context);
+        demoModeTextView.setText(LocaleController.getString(R.string.RuGramDemoWithoutRegistration));
+        demoModeTextView.setGravity(Gravity.CENTER);
+        demoModeTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        demoModeTextView.setTypeface(AndroidUtilities.bold());
+        demoModeTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        frameContainerView.addView(demoModeTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 30, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 16, 0, 16, 12));
+        demoModeTextView.setOnClickListener(v -> {
+            if (getParentActivity() != null) {
+                getParentActivity().startActivity(new android.content.Intent(getParentActivity(), RuGramDemoActivity.class));
+            }
+        });
+
         switchLanguageTextView.setOnClickListener(v -> {
             if (startPressed || localeInfo == null) {
                 return;
@@ -1119,6 +1137,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
             if (switchLanguageTextView != null) {
                 switchLanguageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+            }
+            if (demoModeTextView != null) {
+                demoModeTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
             }
             if (startMessagingButton != null) {
                 startMessagingButton.setTextColor(Theme.getColor(Theme.key_featuredStickers_buttonText));
