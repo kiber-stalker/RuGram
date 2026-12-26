@@ -294,9 +294,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         // Big OwpenGram logo shown on the first intro page (page 0). The Telegram GL
         // logo is made transparent (see EGLThread.initGL), so this is the only logo
         // visible there. It fades out as the user swipes to the feature pages.
-        introLogoView = new ImageView(context);
+        introLogoView = new org.telegram.ui.Components.RuGramLogoAnimationView(context);
         introLogoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        introLogoView.setImageResource(R.drawable.rugram_logo_foreground);
         if (!OWPG_LOTTIE_ICONS) { // slide 1 has the animated logo in its page
             frameLayout2.addView(introLogoView, LayoutHelper.createFrame(ICON_HEIGHT_DP, ICON_HEIGHT_DP, Gravity.CENTER));
         }
