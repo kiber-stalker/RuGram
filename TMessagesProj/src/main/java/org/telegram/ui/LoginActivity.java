@@ -703,6 +703,18 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         rugramLogoContainer.addView(rugramLogoView, LayoutHelper.createFrame(56, 56, Gravity.CENTER));
         keyboardLinearLayout.addView(rugramLogoContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 68));
 
+        TextView demoModeButton = new TextView(context);
+        demoModeButton.setText(getString(R.string.RuGramDemoWithoutRegistration));
+        demoModeButton.setGravity(Gravity.CENTER);
+        demoModeButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        demoModeButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        keyboardLinearLayout.addView(demoModeButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 30));
+        demoModeButton.setOnClickListener(v -> {
+            if (getParentActivity() != null) {
+                getParentActivity().startActivity(new Intent(getParentActivity(), RuGramDemoActivity.class));
+            }
+        });
+
         rugramLogoAnimator = ValueAnimator.ofFloat(0f, 1f);
         rugramLogoAnimator.setDuration(1800);
         rugramLogoAnimator.setRepeatCount(ValueAnimator.INFINITE);
