@@ -268,4 +268,5 @@
     <string name="RuGramIntroTitle2">Твой мессенджер. Твой выбор.</string>
     <string name="RuGramIntroMessage2">RuGram — самостоятельный мессенджер для твоих переписок и собственного сервера.</string>
     <string name="RuGramContinue">Продолжить</string>
+    <string name="RuGramDemoWithoutRegistration">Посмотреть без регистрации</string>
 </resources>
