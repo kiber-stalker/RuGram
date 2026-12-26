@@ -100,19 +100,11 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private final Object pagerHeaderTag = new Object(),
             pagerMessageTag = new Object();
 
-    // OwpenGram: each slide shows our own Lottie icon (res/raw/owpg_intro_*.json, from
-    // media/intro-slides) inside its page instead of Telegram's GL intro (Intro.* + EGLThread),
-    // whose TextureView is no longer attached, so the GL code below never runs. Icons by page
-    // position (Page1, 2, 3, 5, 4, 6): logo, Fast, Open, Your Server, Private, All in One.
-    // Timeline: frames 0..48 pop in once when the slide is shown, then 48..end loops.
+    // RuGram onboarding uses the original app emblem with a subtle native animation.
+    private static final int INTRO_PAGES = 2;
     private static final boolean OWPG_LOTTIE_ICONS = true;
-    private static final int OWPG_ICON_IDLE_START = 48;
-    private static final int[] OWPG_ICONS = {
-            R.raw.owpg_intro_0_logo, R.raw.owpg_intro_1_fast, R.raw.owpg_intro_2_open,
-            R.raw.owpg_intro_3_server, R.raw.owpg_intro_4_private, R.raw.owpg_intro_5_all_in_one
-    };
     private final Object pagerIconTag = new Object();
-    private final Runnable[] owpgIconLoops = new Runnable[OWPG_ICONS.length]; // strong refs: RLottieDrawable keeps a weak one
+    private final ValueAnimator[] rugramIconAnimations = new ValueAnimator[INTRO_PAGES];
     private int owpgPlayingPage = -1;
 
     private final int currentAccount = UserConfig.selectedAccount;
@@ -152,46 +144,19 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         MessagesController.getGlobalMainSettings().edit().putLong("intro_crashed_time", System.currentTimeMillis()).apply();
 
         titles = new CharSequence[]{
-                null,
-                LocaleController.getString(R.string.Page2Title),
-                LocaleController.getString(R.string.Page3Title),
-                LocaleController.getString(R.string.Page5Title),
-                LocaleController.getString(R.string.Page4Title),
-                LocaleController.getString(R.string.Page6Title)
+                LocaleController.getString(R.string.RuGramIntroTitle1),
+                LocaleController.getString(R.string.RuGramIntroTitle2)
         };
         messages = new String[]{
-                LocaleController.getString(R.string.Page1Message),
-                LocaleController.getString(R.string.Page2Message),
-                LocaleController.getString(R.string.Page3Message),
-                LocaleController.getString(R.string.Page5Message),
-                LocaleController.getString(R.string.Page4Message),
-                LocaleController.getString(R.string.Page6Message)
+                LocaleController.getString(R.string.RuGramIntroMessage1),
+                LocaleController.getString(R.string.RuGramIntroMessage2)
         };
-        owpgUseBundledTexts();
         return true;
-    }
-
-    // OwpenGram: slide texts always from the app's own strings for the current language (they match
-    // our icons); a cached cloud pack still carries Telegram's slides ("Cloud-Based", ...).
-    // No brand rewrite: "Telegram" in Page5Message means Telegram.
-    private void owpgUseBundledTexts() {
-        final String[] titleKeys = {"Page1Title", "Page2Title", "Page3Title", "Page5Title", "Page4Title", "Page6Title"};
-        final int[] titleRes = {R.string.Page1Title, R.string.Page2Title, R.string.Page3Title, R.string.Page5Title, R.string.Page4Title, R.string.Page6Title};
-        final String[] messageKeys = {"Page1Message", "Page2Message", "Page3Message", "Page5Message", "Page4Message", "Page6Message"};
-        final int[] messageRes = {R.string.Page1Message, R.string.Page2Message, R.string.Page3Message, R.string.Page5Message, R.string.Page4Message, R.string.Page6Message};
-        for (int i = 0; i < titleKeys.length && i < titles.length; i++) {
-            if (i > 0) { // titles[0] is set in createView
-                titles[i] = LocaleController.owpgGetBundledString(titleKeys[i], titleRes[i]);
-            }
-            messages[i] = LocaleController.owpgGetBundledString(messageKeys[i], messageRes[i]);
-        }
     }
 
     @Override
     public View createView(Context context) {
-        // Page 1 title is plain text again; the OwpenGram logo is shown as the big
-        // intro image (introLogoView) instead of the Telegram GL animation.
-        titles[0] = LocaleController.owpgGetBundledString("Page1Title", R.string.Page1Title);
+        titles[0] = LocaleController.getString(R.string.RuGramIntroTitle1);
 
 
         actionBar.setAddToContainer(false);
@@ -296,7 +261,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         // visible there. It fades out as the user swipes to the feature pages.
         introLogoView = new ImageView(context);
         introLogoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        introLogoView.setImageResource(R.drawable.server_owpengram);
+        introLogoView.setImageResource(R.drawable.rugram_logo_foreground);
         if (!OWPG_LOTTIE_ICONS) { // slide 1 has the animated logo in its page
             frameLayout2.addView(introLogoView, LayoutHelper.createFrame(ICON_HEIGHT_DP, ICON_HEIGHT_DP, Gravity.CENTER));
         }
@@ -433,7 +398,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             }
         };
         ScaleStateListAnimator.apply(startMessagingButton, .02f, 1.2f);
-        startMessagingButton.setText(LocaleController.getString(R.string.StartMessaging));
+        startMessagingButton.setText(LocaleController.getString(R.string.RuGramContinue));
         startMessagingButton.setGravity(Gravity.CENTER);
         startMessagingButton.setTypeface(AndroidUtilities.bold());
         startMessagingButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
@@ -443,14 +408,17 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             if (startPressed) {
                 return;
             }
+            if (currentViewPagerPage < INTRO_PAGES - 1) {
+                viewPager.setCurrentItem(currentViewPagerPage + 1, true);
+                return;
+            }
             startPressed = true;
-            presentFragment(new ServerSelectFragment());
-            // Reset so the button works again if the user navigates back from the
-            // server picker (ServerSelectFragment is pushed on top, not finishing intro).
-            startPressed = false;
+            OwpengramServers.setServerForAccount(OwpengramServers.ID_OWPENGRAM, currentAccount);
+            OwpengramServers.applyServerToAccount(OwpengramServers.owpengramServer(), currentAccount, true);
+            presentFragment(new LoginActivity(), true);
         });
 
-        bottomPages = new BottomPagesView(context, viewPager, 6);
+        bottomPages = new BottomPagesView(context, viewPager, INTRO_PAGES);
         frameContainerView.addView(bottomPages, LayoutHelper.createFrame(66, 5, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, ICON_HEIGHT_DP + 200, 0, 0));
 
         switchLanguageTextView = new TextView(context);
@@ -507,8 +475,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         startPressed = false;
         if (justCreated) {
             if (LocaleController.isRTL) {
-                viewPager.setCurrentItem(6);
-                lastPage = 6;
+                viewPager.setCurrentItem(INTRO_PAGES - 1);
+                lastPage = INTRO_PAGES - 1;
             } else {
                 viewPager.setCurrentItem(0);
                 lastPage = 0;
@@ -533,6 +501,11 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
         destroyed = true;
+        for (ValueAnimator animator : rugramIconAnimations) {
+            if (animator != null) {
+                animator.cancel();
+            }
+        }
         AndroidUtilities.cancelRunOnUIThread(reloadGlTexturesRunnable);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.suggestedLangpack);
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.configLoaded);
@@ -620,41 +593,57 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         return null;
     }
 
-    // OwpenGram: the slide icon of a page, shown still at the first idle frame until its page is selected.
-    private RLottieImageView owpgCreateIcon(Context context, int position) {
-        RLottieImageView iconView = new RLottieImageView(context);
+    // Each onboarding page displays the unchanged RuGram emblem in a dark roundel.
+    private ImageView owpgCreateIcon(Context context, int position) {
+        ImageView iconView = new ImageView(context);
         iconView.setTag(pagerIconTag);
-        RLottieDrawable drawable = new RLottieDrawable(OWPG_ICONS[position], dp(ICON_HEIGHT_DP), dp(ICON_HEIGHT_DP), true, null);
-        // Loop the idle part: just before the end jump back to its start (same picture as the last frame).
-        Runnable loop = () -> drawable.setCurrentFrame(OWPG_ICON_IDLE_START);
-        owpgIconLoops[position] = loop;
-        drawable.setOnFinishCallback(loop, Math.max(OWPG_ICON_IDLE_START + 1, drawable.getFramesCount() - 2));
-        drawable.setCurrentFrame(OWPG_ICON_IDLE_START);
-        iconView.setAnimation(drawable);
+        GradientDrawable background = new GradientDrawable();
+        background.setShape(GradientDrawable.OVAL);
+        background.setColor(Color.BLACK);
+        iconView.setBackground(background);
+        iconView.setImageResource(R.drawable.rugram_logo_foreground);
+        iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        int inset = dp(30);
+        iconView.setPadding(inset, inset, inset, inset);
+        iconView.setClipToOutline(true);
         return iconView;
     }
 
-    // OwpenGram: play the selected page's icon from the start (pop-in, then the idle loop); others stand still.
     private void owpgSelectIcon(ViewGroup container, int position, View selectedPage) {
-        if (position == owpgPlayingPage) {
+        if (position == owpgPlayingPage && rugramIconAnimations[position] != null) {
             return;
         }
         owpgPlayingPage = position;
+        for (int i = 0; i < rugramIconAnimations.length; i++) {
+            if (rugramIconAnimations[i] != null) {
+                rugramIconAnimations[i].cancel();
+                rugramIconAnimations[i] = null;
+            }
+        }
         for (int i = 0; i < container.getChildCount(); i++) {
             View page = container.getChildAt(i);
-            RLottieImageView iconView = page.findViewWithTag(pagerIconTag);
-            if (iconView == null || iconView.getAnimatedDrawable() == null) {
-                continue;
+            ImageView iconView = page.findViewWithTag(pagerIconTag);
+            if (iconView != null) {
+                iconView.setScaleX(1f);
+                iconView.setScaleY(1f);
+                iconView.setRotation(0f);
             }
-            RLottieDrawable drawable = iconView.getAnimatedDrawable();
-            if (page == selectedPage) {
-                drawable.setCurrentFrame(0);
-                iconView.playAnimation();
-            } else {
-                iconView.stopAnimation();
-                drawable.setCurrentFrame(OWPG_ICON_IDLE_START);
-                iconView.invalidate();
-            }
+        }
+        ImageView selectedIcon = selectedPage.findViewWithTag(pagerIconTag);
+        if (selectedIcon != null && position < INTRO_PAGES) {
+            ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+            animator.setDuration(1800);
+            animator.setRepeatCount(ValueAnimator.INFINITE);
+            animator.setRepeatMode(ValueAnimator.REVERSE);
+            animator.addUpdateListener(valueAnimator -> {
+                float value = (float) valueAnimator.getAnimatedValue();
+                float scale = 1f + value * 0.045f;
+                selectedIcon.setScaleX(scale);
+                selectedIcon.setScaleY(scale);
+                selectedIcon.setRotation(value * 3f - 1.5f);
+            });
+            rugramIconAnimations[position] = animator;
+            animator.start();
         }
     }
 
@@ -671,7 +660,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             headerTextView.setTag(pagerHeaderTag);
             TextView messageTextView = new TextView(container.getContext());
             messageTextView.setTag(pagerMessageTag);
-            final RLottieImageView iconView = OWPG_LOTTIE_ICONS && position < OWPG_ICONS.length ? owpgCreateIcon(container.getContext(), position) : null;
+            final ImageView iconView = owpgCreateIcon(container.getContext(), position);
 
             FrameLayout frameLayout = new FrameLayout(container.getContext()) {
                 @Override
@@ -731,9 +720,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             super.setPrimaryItem(container, position, object);
             bottomPages.setCurrentPage(position);
             currentViewPagerPage = position;
-            if (OWPG_LOTTIE_ICONS) {
-                owpgSelectIcon(container, position, (View) object);
-            }
+            owpgSelectIcon(container, position, (View) object);
         }
 
         @Override
