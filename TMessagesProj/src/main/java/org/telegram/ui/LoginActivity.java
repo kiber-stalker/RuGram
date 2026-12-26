@@ -3248,7 +3248,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 localParams.putInt("length", 5);
                 localParams.putInt("prevType", 0);
                 localTestLogin = true;
-                setPage(VIEW_CODE_SMS, true, localParams, false);
+                setPage(VIEW_CODE_MESSAGE, true, localParams, false);
                 return;
             }
             if (!confirmedNumber) {
@@ -5002,6 +5002,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 }
             }
             confirmTextView.setText(str);
+            if (localTestLogin && BuildConfig.DEBUG) {
+                confirmTextView.setText("Локальный тестовый вход RuGram. Код: 12345");
+            }
 
             if (currentType != AUTH_TYPE_FRAGMENT_SMS) {
                 if (currentType == AUTH_TYPE_MESSAGE) {
@@ -5682,12 +5685,14 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
             nextPressed = false;
             tryHideProgress(true);
-            TLRPC.TL_auth_cancelCode req = new TLRPC.TL_auth_cancelCode();
-            req.phone_number = requestPhone;
-            req.phone_code_hash = phoneHash;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
+            if (!localTestLogin) {
+                TLRPC.TL_auth_cancelCode req = new TLRPC.TL_auth_cancelCode();
+                req.phone_number = requestPhone;
+                req.phone_code_hash = phoneHash;
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
 
-            }, ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
+                }, ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
+            }
 
             destroyTimer();
             destroyCodeTimer();
