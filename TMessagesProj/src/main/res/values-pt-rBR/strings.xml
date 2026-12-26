@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">OwpenGram</string>
-    <string name="AppNameBeta">OwpenGram Beta</string>
+    <string name="AppName">RuGram</string>
+    <string name="AppNameBeta">RuGram Beta</string>
     <string name="LanguageName">Português (Brasil)</string>
     <string name="English">Inglês</string>
     <string name="LanguageNameInEnglish">Portuguese (Brazil)</string>
@@ -251,7 +251,7 @@
     <string name="ShareContactTitle">Compartilhar Contato</string>
     <string name="AddContactPhonebookTitle">Adicionar Contato</string>
     <string name="NoContacts">Ainda não há contatos.</string>
-    <string name="InviteText2">Eu uso o OwpenGram para conversar. Baixa também: %1$s</string>
+    <string name="InviteText2">Eu uso o RuGram para conversar. Baixa também: %1$s</string>
     <string name="TodayAt">às</string>
     <string name="YesterdayAt">ontem às</string>
     <string name="TodayAtFormatted">às %1$s</string>
@@ -703,10 +703,10 @@
     <string name="AuthAnotherClientOk">Autenticação concluída</string>
     <string name="AuthAnotherClientDownloadClientUrl">https://owpengram.org/#download</string>
     <string name="AuthAnotherWebClientUrl">https://web.owpengram.org/</string>
-    <string name="AuthAnotherClientInfo1">Baixe o OwpenGram em *owpengram.org* no seu computador.</string>
-    <string name="AuthAnotherClientInfo2">Use o OwpenGram Desktop para obter o código QR.</string>
+    <string name="AuthAnotherClientInfo1">Baixe o RuGram em *owpengram.org* no seu computador.</string>
+    <string name="AuthAnotherClientInfo2">Use o RuGram Desktop para obter o código QR.</string>
     <string name="AuthAnotherClientInfo3">Escaneie o código QR para conectar à sua conta.</string>
-    <string name="AuthAnotherClientUrl">Esse código pode ser usado para permitir que alguém entre na sua conta do OwpenGram.\n\nPara confirmar o login no OwpenGram, acesse Configurações &gt; Dispositivos &gt; Ler Código QR e escaneie o código.</string>
+    <string name="AuthAnotherClientUrl">Esse código pode ser usado para permitir que alguém entre na sua conta do RuGram.\n\nPara confirmar o login no RuGram, acesse Configurações &gt; Dispositivos &gt; Ler Código QR e escaneie o código.</string>
     <string name="QRCodePermissionNoCameraWithHint">O **Telegram** precisa de acesso à câmera para você escanear Códigos QR. Toque em Configurações &gt; Permissões, e ative a **Câmera**.</string>
     <string name="SetProfilePhoto">Definir Foto do Perfil</string>
     <string name="AppUpdate">Atualizar o Telegram</string>
@@ -1192,15 +1192,15 @@
     <string name="PermissionDrawAboveOtherAppsTitle">Picture-in-Picture</string>
     <string name="PermissionDrawAboveOtherAppsGroupCallTitle">Chat de vídeo flutuante</string>
     <!--Intro view-->
-    <string name="Page1Title">OwpenGram</string>
+    <string name="Page1Title">RuGram</string>
     <string name="Page2Title">Rápido</string>
     <string name="Page3Title">Aberto</string>
     <string name="Page4Title">Privado</string>
     <string name="Page5Title">Seu servidor</string>
     <string name="Page6Title">Tudo em um</string>
     <string name="Page1Message">Seu mensageiro. Seu servidor.\n**Suas regras.**</string>
-    <string name="Page2Message">O **OwpenGram** é rápido e leve,\nbaseado em um protocolo testado.</string>
-    <string name="Page3Message">O **OwpenGram** é gratuito e aberto:\no código de apps e servidor está no GitHub.</string>
+    <string name="Page2Message">O **RuGram** é rápido e leve,\nbaseado em um protocolo testado.</string>
+    <string name="Page3Message">O **RuGram** é gratuito e aberto:\no código de apps e servidor está no GitHub.</string>
     <string name="Page4Message">Suas conversas ficam no servidor escolhido:\no seu ou um de confiança.</string>
     <string name="Page5Message">Rode seu próprio servidor, entre em um público\nou use sua conta do Telegram.</string>
     <string name="Page6Message">Contas de servidores diferentes,\nlado a lado em um só app.</string>
