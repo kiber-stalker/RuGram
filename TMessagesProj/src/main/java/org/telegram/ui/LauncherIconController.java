@@ -153,7 +153,7 @@ public class LauncherIconController {
         // default icon. The standalone build replaces the aliases in
         // config/release/AndroidManifest_standalone.xml: keep it in step.
         DEFAULT("DefaultIcon", R.drawable.owpg_icon_bg_dark, R.drawable.rugram_logo_foreground, R.string.AppIconDefault),
-        VINTAGE("VintageIcon", R.drawable.owpg_icon_bg_dark, R.mipmap.owpg_icon_dark_foreground, R.string.ThemeDark),
+        VINTAGE("VintageIcon", R.drawable.owpg_icon_bg_dark, R.drawable.rugram_logo_foreground, R.string.ThemeDark),
         AQUA("AquaIcon", R.drawable.owpg_icon_bg_light, R.mipmap.ic_launcher_foreground, R.string.AppIconAqua, false, true),
         PREMIUM("PremiumIcon", R.drawable.owpg_icon_bg_light, R.mipmap.ic_launcher_foreground, R.string.AppIconPremium, true, true),
         TURBO("TurboIcon", R.drawable.owpg_icon_bg_light, R.mipmap.ic_launcher_foreground, R.string.AppIconTurbo, true, true),
