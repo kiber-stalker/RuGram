@@ -420,6 +420,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             startPressed = true;
             OwpengramServers.setServerForAccount(OwpengramServers.ID_OWPENGRAM, currentAccount);
             OwpengramServers.applyServerToAccount(OwpengramServers.owpengramServer(), currentAccount, true);
+            MessagesController.getGlobalMainSettings().edit().putBoolean("rugram_intro_completed", true).apply();
             presentFragment(new LoginActivity(), true);
         });
 
