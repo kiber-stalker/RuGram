@@ -12208,4 +12208,5 @@
     <string name="RuGramIntroTitle2">Your messenger. Your choice.</string>
     <string name="RuGramIntroMessage2">RuGram is an independent messenger for your conversations and your own server.</string>
     <string name="RuGramContinue">Continue</string>
+    <string name="RuGramDemoWithoutRegistration">View without signing in</string>
 </resources>
