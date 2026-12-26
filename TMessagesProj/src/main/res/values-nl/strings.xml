@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">OwpenGram</string>
-    <string name="AppNameBeta">OwpenGram Beta</string>
+    <string name="AppName">RuGram</string>
+    <string name="AppNameBeta">RuGram Beta</string>
     <string name="LanguageName">Nederlands</string>
     <string name="English">Engels</string>
     <string name="LanguageNameInEnglish">Dutch</string>
@@ -693,10 +693,10 @@
     <string name="AuthAnotherClientOk">Authenticatie gelukt</string>
     <string name="AuthAnotherClientDownloadClientUrl">https://owpengram.org/#download</string>
     <string name="AuthAnotherWebClientUrl">https://web.owpengram.org/</string>
-    <string name="AuthAnotherClientInfo1">Download OwpenGram op je computer via *owpengram.org*</string>
-    <string name="AuthAnotherClientInfo2">Gebruik OwpenGram Desktop om de QR-code te krijgen.</string>
+    <string name="AuthAnotherClientInfo1">Download RuGram op je computer via *owpengram.org*</string>
+    <string name="AuthAnotherClientInfo2">Gebruik RuGram Desktop om de QR-code te krijgen.</string>
     <string name="AuthAnotherClientInfo3">Scan de QR-Code om met je account te verbinden.</string>
-    <string name="AuthAnotherClientUrl">Met deze code kun je iemand toestaan om in te loggen op je OwpenGram-account\n\nOm de login te bevestigen ga naar, Instellingen &gt; Apparaten &gt; Scan QR en scan de code.</string>
+    <string name="AuthAnotherClientUrl">Met deze code kun je iemand toestaan om in te loggen op je RuGram-account\n\nOm de login te bevestigen ga naar, Instellingen &gt; Apparaten &gt; Scan QR en scan de code.</string>
     <string name="QRCodePermissionNoCameraWithHint">**Telegram** heeft toegang tot je camera nodig, zodat je QR-codes kunt scannen. Tik op Instellingen &gt; Machtigingen en schakel **Camera** aan.</string>
     <string name="SetProfilePhoto">Profielfoto instellen</string>
     <string name="AppUpdate">Update uitvoeren</string>
