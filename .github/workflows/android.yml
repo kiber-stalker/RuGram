@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - feature/rugram-classic-flow
 
 permissions:
   contents: read
