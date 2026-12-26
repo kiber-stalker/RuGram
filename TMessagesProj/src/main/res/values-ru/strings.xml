@@ -263,4 +263,9 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
+    <string name="RuGramIntroTitle1">Добро пожаловать в RuGram</string>
+    <string name="RuGramIntroMessage1">Простой и быстрый способ оставаться на связи.</string>
+    <string name="RuGramIntroTitle2">Твой мессенджер. Твой выбор.</string>
+    <string name="RuGramIntroMessage2">RuGram — самостоятельный мессенджер для твоих переписок и собственного сервера.</string>
+    <string name="RuGramContinue">Продолжить</string>
 </resources>
