@@ -43,6 +43,7 @@ import android.media.AudioManager;
 import android.media.SoundPool;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -262,6 +263,12 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public static void checkOtherNotificationsChannel() {
+        // LocaleController.getString() registers observers and must only run on the main thread.
+        // NotificationsController can be class-loaded from storageQueue during startup.
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            AndroidUtilities.runOnUIThread(NotificationsController::checkOtherNotificationsChannel);
+            return;
+        }
         if (Build.VERSION.SDK_INT < 26) {
             return;
         }
