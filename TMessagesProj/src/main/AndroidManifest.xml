@@ -754,6 +754,11 @@
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
             android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
 
+        <activity
+            android:name="org.telegram.ui.RuGramDemoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TMessages" />
+
     </application>
 
 </manifest>
