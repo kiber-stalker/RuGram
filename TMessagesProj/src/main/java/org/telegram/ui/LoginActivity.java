@@ -46,6 +46,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
@@ -394,6 +395,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private LinearLayout keyboardLinearLayout;
     private FrameLayout slideViewsContainer;
     private View introView;
+    private ValueAnimator rugramLogoAnimator;
     private TextView startMessagingButton;
 
     private boolean customKeyboardWasVisible = false;
@@ -556,6 +558,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
+        if (rugramLogoAnimator != null) {
+            rugramLogoAnimator.cancel();
+            rugramLogoAnimator = null;
+        }
         for (int a = 0; a < views.length; a++) {
             if (views[a] != null) {
                 views[a].onDestroyActivity();
@@ -683,6 +689,33 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         statusBarSpacer = new Space(context);
         statusBarSpacer.setMinimumHeight(AndroidUtilities.isTablet() ? 0 : AndroidUtilities.statusBarHeight);
         keyboardLinearLayout.addView(statusBarSpacer);
+
+        FrameLayout rugramLogoContainer = new FrameLayout(context);
+        ImageView rugramLogoView = new ImageView(context);
+        GradientDrawable rugramLogoBackground = new GradientDrawable();
+        rugramLogoBackground.setShape(GradientDrawable.OVAL);
+        rugramLogoBackground.setColor(Color.BLACK);
+        rugramLogoView.setBackground(rugramLogoBackground);
+        rugramLogoView.setImageResource(R.drawable.rugram_logo_foreground);
+        rugramLogoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        int rugramLogoInset = dp(17);
+        rugramLogoView.setPadding(rugramLogoInset, rugramLogoInset, rugramLogoInset, rugramLogoInset);
+        rugramLogoContainer.addView(rugramLogoView, LayoutHelper.createFrame(56, 56, Gravity.CENTER));
+        keyboardLinearLayout.addView(rugramLogoContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 68));
+
+        rugramLogoAnimator = ValueAnimator.ofFloat(0f, 1f);
+        rugramLogoAnimator.setDuration(1800);
+        rugramLogoAnimator.setRepeatCount(ValueAnimator.INFINITE);
+        rugramLogoAnimator.setRepeatMode(ValueAnimator.REVERSE);
+        rugramLogoAnimator.addUpdateListener(animation -> {
+            float value = (float) animation.getAnimatedValue();
+            float scale = 1f + value * 0.045f;
+            rugramLogoView.setScaleX(scale);
+            rugramLogoView.setScaleY(scale);
+            rugramLogoView.setRotation(value * 3f - 1.5f);
+        });
+        rugramLogoAnimator.start();
+
         slideViewsContainer = new FrameLayout(context) {
             @Override
             protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
