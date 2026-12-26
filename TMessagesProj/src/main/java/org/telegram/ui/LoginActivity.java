@@ -684,17 +684,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         statusBarSpacer.setMinimumHeight(AndroidUtilities.isTablet() ? 0 : AndroidUtilities.statusBarHeight);
         keyboardLinearLayout.addView(statusBarSpacer);
 
-        TextView demoModeButton = new TextView(context);
-        demoModeButton.setText(getString(R.string.RuGramDemoWithoutRegistration));
-        demoModeButton.setGravity(Gravity.CENTER);
-        demoModeButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-        demoModeButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
-        keyboardLinearLayout.addView(demoModeButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 38));
-        demoModeButton.setOnClickListener(v -> {
-            if (getParentActivity() != null) {
-                getParentActivity().startActivity(new Intent(getParentActivity(), RuGramDemoActivity.class));
-            }
-        });
         slideViewsContainer = new FrameLayout(context) {
             @Override
             protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
