@@ -12203,4 +12203,9 @@
     <string name="AdsInfoCompactLaunchTitle">Easy to Launch</string>
     <string name="AdsInfoCompactLaunchText">Anyone can launch ads — even with minimal budgets.</string>
     <string name="AdsInfoCompactButton">Launch your Ad</string>
+    <string name="RuGramIntroTitle1">Welcome to RuGram</string>
+    <string name="RuGramIntroMessage1">A simple and fast way to stay in touch.</string>
+    <string name="RuGramIntroTitle2">Your messenger. Your choice.</string>
+    <string name="RuGramIntroMessage2">RuGram is an independent messenger for your conversations and your own server.</string>
+    <string name="RuGramContinue">Continue</string>
 </resources>
