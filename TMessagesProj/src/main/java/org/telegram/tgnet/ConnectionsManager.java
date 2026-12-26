@@ -31,6 +31,8 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BaseController;
 import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.BuildConfig;
+import org.telegram.messenger.RuGramLocalTestSession;
 import org.telegram.messenger.CaptchaController;
 import org.telegram.messenger.EmuDetector;
 import org.telegram.messenger.FeedReports;
@@ -421,6 +423,17 @@ public class ConnectionsManager extends BaseController {
     }
 
     private void sendRequestInternal(TLObject object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
+        if (BuildConfig.DEBUG && RuGramLocalTestSession.isActive(currentAccount)) {
+            TLRPC.TL_error localError = new TLRPC.TL_error(400, "LOCAL_TEST_MODE");
+            Utilities.stageQueue.postRunnable(() -> {
+                if (onComplete != null) {
+                    onComplete.run(null, localError);
+                } else if (onCompleteTimestamp != null) {
+                    onCompleteTimestamp.run(null, localError, System.currentTimeMillis() / 1000);
+                }
+            });
+            return;
+        }
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("send request " + object + " with token = " + requestToken);
         }
