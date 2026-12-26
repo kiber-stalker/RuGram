@@ -83,6 +83,13 @@ public final class RuGramLocalTestSession {
             MessagesController.getInstance(account).putDialogsEndReachedAfterRegistration();
             return true;
         } catch (Throwable error) {
+            try {
+                userConfig.clearConfig();
+                MessagesController.getInstance(account).cleanup();
+                MessagesStorage.getInstance(account).cleanup(true);
+            } catch (Throwable cleanupError) {
+                FileLog.e(cleanupError);
+            }
             clear(account);
             FileLog.e(error);
             return false;
