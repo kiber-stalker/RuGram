@@ -381,19 +381,20 @@ public class UserConfig extends BaseController {
                     data.cleanup();
                 }
             }
-            if (currentUser != null) {
-                checkPremiumSelf(null, currentUser);
-                clientUserId = currentUser.id;
-            }
-            configLoaded = true;
             // A Debug-only local profile must never be mistaken for a real account
-            // if the same app data is opened by a Release build.
+            // if the same app data is opened by a Release build. Clear it before
+            // profile initialization can schedule any account requests.
             if (!BuildConfig.DEBUG && RuGramLocalTestSession.isStored(currentAccount)) {
                 currentUser = null;
                 clientUserId = 0;
                 getPreferences().edit().remove("user").apply();
                 RuGramLocalTestSession.clear(currentAccount);
             }
+            if (currentUser != null) {
+                checkPremiumSelf(null, currentUser);
+                clientUserId = currentUser.id;
+            }
+            configLoaded = true;
         }
     }
 
