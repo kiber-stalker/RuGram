@@ -5,10 +5,12 @@
             <solid android:color="#000000" />
         </shape>
     </item>
-    <item
-        android:drawable="@drawable/rugram_logo_foreground"
-        android:left="22%"
-        android:top="22%"
-        android:right="22%"
-        android:bottom="22%" />
+    <item>
+        <inset
+            android:drawable="@drawable/rugram_logo_foreground"
+            android:insetLeft="22%"
+            android:insetTop="22%"
+            android:insetRight="22%"
+            android:insetBottom="22%" />
+    </item>
 </layer-list>
