@@ -263,4 +263,13 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
+    <string name="AppIcon01">Синее стекло</string>
+    <string name="AppIcon02">Графитовая орбита</string>
+    <string name="AppIcon03">Серебристый лёд</string>
+    <string name="AppIcon04">Неоновый контур</string>
+    <string name="AppIcon05">Бирюзовый градиент</string>
+    <string name="AppIcon06">Ночная текстура</string>
+    <string name="AppIcon07">Белое стекло</string>
+    <string name="AppIcon08">Графитовый металл</string>
+    <string name="AppIcon09">Электрический синий</string>
 </resources>
