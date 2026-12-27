@@ -296,9 +296,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         // visible there. It fades out as the user swipes to the feature pages.
         introLogoView = new org.telegram.ui.Components.RuGramLogoAnimationView(context);
         introLogoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        if (!OWPG_LOTTIE_ICONS) { // slide 1 has the animated logo in its page
-            frameLayout2.addView(introLogoView, LayoutHelper.createFrame(ICON_HEIGHT_DP, ICON_HEIGHT_DP, Gravity.CENTER));
-        }
+        // Keep the custom RuGram mark visible on the first welcome page even when
+        // the six feature pages use their own Lottie illustrations.
+        frameLayout2.addView(introLogoView, LayoutHelper.createFrame(ICON_HEIGHT_DP, ICON_HEIGHT_DP, Gravity.CENTER));
         textureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override
             public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height) {
