@@ -1123,17 +1123,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     private BaseFragment getClientNotActivatedFragment() {
-        // RuGram connects directly to its configured self-hosted server.
-        // Keep an explicit account -> server mapping before LoginActivity starts,
-        // so API credentials, RSA key and DC routing are all applied consistently.
+        // Prepare the RuGram server for this account, but keep the six-page
+        // welcome flow as the first screen before the phone-number login.
         if (!OwpengramServers.hasServerForAccount(currentAccount)) {
             OwpengramServer server = OwpengramServers.owpengramServer();
             OwpengramServers.setServerForAccount(OwpengramServers.ID_OWPENGRAM, currentAccount);
             OwpengramServers.applyServerToAccount(server, currentAccount, true);
         }
-        // Resume an interrupted login or start a fresh phone-number login.
-        // The server chooser and intro server-selection path are intentionally skipped.
-        return new LoginActivity();
+        return new IntroActivity();
     }
 
     public FireworksOverlay getFireworksOverlay() {
