@@ -34,6 +34,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -53,6 +54,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.animation.Interpolator;
 import android.view.animation.OvershootInterpolator;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
@@ -81,6 +83,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
+import org.telegram.messenger.RuGramLocalTestSession;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
@@ -682,6 +685,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private StaticLayout mentionLayout;
 
     private boolean drawVerified;
+    private boolean drawModerator;
+    private final RectF moderatorBadgeRect = new RectF();
+    private float moderatorBadgeScale = 1f;
+    private boolean moderatorBadgeWasVisible;
+    private ValueAnimator moderatorBadgeAnimator;
     private boolean drawBotVerified;
     private boolean drawPremium;
     private final View emojiStatusView;
@@ -1350,6 +1358,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
         drawNameLock = false;
         drawVerified = false;
+        drawModerator = false;
+        moderatorBadgeRect.setEmpty();
+        moderatorBadgeWasVisible = false;
         drawBotVerified = false;
         drawPremium = false;
         drawForwardIcon = false;
@@ -1566,7 +1577,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             drawScam = DRAW_SCAM_SPAM;
                             Theme.dialogs_spamDrawable.checkText();
                         } else {
-                            drawVerified = !forbidVerified && user.verified;
+                            drawModerator = !forbidVerified && RuGramLocalTestSession.isModerator(currentAccount, user);
+                            drawVerified = !forbidVerified && (user.verified || drawModerator);
                             drawBotVerified = !forbidVerified && !UserObject.isUserSelf(user) && user.bot_verification_icon != 0;
                         }
                         // OwpenGram: a verified user shows only the verification check (no premium star / emoji status)
@@ -4576,8 +4588,31 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 }
                 setDrawableBounds(Theme.dialogs_verifiedDrawable, nameMuteLeft - dp(1), y);
                 setDrawableBounds(Theme.dialogs_verifiedCheckDrawable, nameMuteLeft - dp(1), y);
-                Theme.dialogs_verifiedDrawable.draw(canvas);
-                Theme.dialogs_verifiedCheckDrawable.draw(canvas);
+                if (drawModerator) {
+                    Drawable badge = Theme.dialogs_verifiedDrawable;
+                    Drawable check = Theme.dialogs_verifiedCheckDrawable;
+                    if (!moderatorBadgeWasVisible) {
+                        moderatorBadgeWasVisible = true;
+                        animateModeratorBadge(0.72f, 1f, 360);
+                    }
+                    int save = canvas.save();
+                    float cx = badge.getBounds().centerX();
+                    float cy = badge.getBounds().centerY();
+                    canvas.scale(moderatorBadgeScale, moderatorBadgeScale, cx, cy);
+                    badge.setColorFilter(new PorterDuffColorFilter(Color.parseColor("#22C55E"), PorterDuff.Mode.MULTIPLY));
+                    check.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY));
+                    badge.draw(canvas);
+                    check.draw(canvas);
+                    badge.setColorFilter(null);
+                    check.setColorFilter(null);
+                    canvas.restoreToCount(save);
+                    moderatorBadgeRect.set(badge.getBounds());
+                    moderatorBadgeRect.inset(-dp(7), -dp(7));
+                } else {
+                    moderatorBadgeRect.setEmpty();
+                    Theme.dialogs_verifiedDrawable.draw(canvas);
+                    Theme.dialogs_verifiedCheckDrawable.draw(canvas);
+                }
             } else if (drawPremium) {
                 int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f);
                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
@@ -6202,8 +6237,30 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         return super.dispatchTouchEvent(ev);
     }
 
+    private void animateModeratorBadge(float from, float to, long duration) {
+        if (moderatorBadgeAnimator != null) {
+            moderatorBadgeAnimator.cancel();
+        }
+        moderatorBadgeAnimator = ValueAnimator.ofFloat(from, to);
+        moderatorBadgeAnimator.setDuration(duration);
+        moderatorBadgeAnimator.setInterpolator(new OvershootInterpolator(1.35f));
+        moderatorBadgeAnimator.addUpdateListener(animation -> {
+            moderatorBadgeScale = (float) animation.getAnimatedValue();
+            invalidate();
+        });
+        moderatorBadgeAnimator.start();
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (drawModerator && !moderatorBadgeRect.isEmpty()) {
+            if (event.getAction() == MotionEvent.ACTION_UP && moderatorBadgeRect.contains(event.getX(), event.getY())) {
+                performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+                animateModeratorBadge(1f, 1.16f, 180);
+                Toast.makeText(getContext(), R.string.ModeratorTooltip, Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        }
         if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(event, this)) {
             return true;
         }
