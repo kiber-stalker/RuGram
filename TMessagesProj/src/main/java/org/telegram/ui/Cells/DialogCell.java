@@ -689,6 +689,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private final RectF moderatorBadgeRect = new RectF();
     private float moderatorBadgeScale = 1f;
     private boolean moderatorBadgeWasVisible;
+    private boolean moderatorBadgePressed;
     private ValueAnimator moderatorBadgeAnimator;
     private boolean drawBotVerified;
     private boolean drawPremium;
@@ -6254,7 +6255,16 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         if (drawModerator && !moderatorBadgeRect.isEmpty()) {
-            if (event.getAction() == MotionEvent.ACTION_UP && moderatorBadgeRect.contains(event.getX(), event.getY())) {
+            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                moderatorBadgePressed = moderatorBadgeRect.contains(event.getX(), event.getY());
+                if (moderatorBadgePressed) return true;
+            } else if (moderatorBadgePressed && event.getAction() == MotionEvent.ACTION_MOVE) {
+                return true;
+            } else if (moderatorBadgePressed && event.getAction() == MotionEvent.ACTION_CANCEL) {
+                moderatorBadgePressed = false;
+                return true;
+            } else if (moderatorBadgePressed && event.getAction() == MotionEvent.ACTION_UP) {
+                moderatorBadgePressed = false;
                 performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
                 animateModeratorBadge(1f, 1.16f, 180);
                 Toast.makeText(getContext(), R.string.ModeratorTooltip, Toast.LENGTH_SHORT).show();
