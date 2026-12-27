@@ -48,7 +48,7 @@
             android:enabled="false"
             android:name="org.telegram.messenger.VintageIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/owpg_icon_dark_launcher"
+            android:icon="@mipmap/rugram_icon_2"
             android:roundIcon="@mipmap/owpg_icon_dark_launcher_round"
             android:exported="true"
             tools:node="replace">
@@ -64,7 +64,7 @@
             android:enabled="false"
             android:name="org.telegram.messenger.AquaIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/rugram_icon_3"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:exported="true"
             tools:node="replace">
@@ -80,7 +80,7 @@
             android:enabled="false"
             android:name="org.telegram.messenger.PremiumIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/rugram_icon_4"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:exported="true"
             tools:node="replace">
@@ -96,7 +96,7 @@
             android:enabled="false"
             android:name="org.telegram.messenger.TurboIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/rugram_icon_5"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:exported="true"
             tools:node="replace">
@@ -112,7 +112,7 @@
             android:enabled="false"
             android:name="org.telegram.messenger.NoxIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/rugram_icon_6"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:exported="true"
             tools:node="replace">
