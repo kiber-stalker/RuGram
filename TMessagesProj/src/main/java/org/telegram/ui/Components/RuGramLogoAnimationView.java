@@ -36,7 +36,7 @@ public class RuGramLogoAnimationView extends ImageView {
     public RuGramLogoAnimationView(Context context, AttributeSet attrs) {
         super(context, attrs);
         logoPath.setFillType(Path.FillType.EVEN_ODD);
-        paint.setColor(0xFFFFFFFF);
+        paint.setColor(0xFF111111);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
         PathMeasure measure = new PathMeasure(logoPath, false);
