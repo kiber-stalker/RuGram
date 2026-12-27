@@ -12493,7 +12493,31 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextViewRightDrawable2ContentDescription = moderator ? null : LocaleController.getString(R.string.AccDescrVerified);
                     if (moderator) {
                         nameTextView.setRightDrawable(getVerifiedCrossfadeDrawable());
-                        nameTextView.setRightDrawableOnClick(v -> android.widget.Toast.makeText(getParentActivity(), R.string.ModeratorTooltip, android.widget.Toast.LENGTH_SHORT).show());
+                        nameTextView.setRightDrawableOnClick(v -> {
+                            if (nameTextView != null) {
+                                nameTextView.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+                                final float baseScaleX = nameTextView.getScaleX();
+                                final float baseScaleY = nameTextView.getScaleY();
+                                nameTextView.animate().cancel();
+                                nameTextView.animate()
+                                        .scaleX(baseScaleX * 1.16f)
+                                        .scaleY(baseScaleY * 1.16f)
+                                        .setDuration(130)
+                                        .setInterpolator(new AccelerateInterpolator())
+                                        .withEndAction(() -> {
+                                            if (nameTextView != null) {
+                                                nameTextView.animate()
+                                                        .scaleX(baseScaleX)
+                                                        .scaleY(baseScaleY)
+                                                        .setDuration(240)
+                                                        .setInterpolator(new DecelerateInterpolator())
+                                                        .start();
+                                            }
+                                        })
+                                        .start();
+                            }
+                            Toast.makeText(getParentActivity(), R.string.ModeratorTooltip, Toast.LENGTH_SHORT).show();
+                        });
                     }
                 } else {
                     nameTextView.setRightDrawable2(null);
