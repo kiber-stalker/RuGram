@@ -11,6 +11,8 @@ import android.widget.ImageView;
 
 import androidx.core.graphics.PathParser;
 
+import org.telegram.ui.ActionBar.Theme;
+
 /**
  * RuGram intro mark: the original vector outline is drawn progressively,
  * then a softly moving white waterline rises from the bottom and fills it.
@@ -36,7 +38,6 @@ public class RuGramLogoAnimationView extends ImageView {
     public RuGramLogoAnimationView(Context context, AttributeSet attrs) {
         super(context, attrs);
         logoPath.setFillType(Path.FillType.EVEN_ODD);
-        paint.setColor(0xFF111111);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
         PathMeasure measure = new PathMeasure(logoPath, false);
@@ -65,6 +66,8 @@ public class RuGramLogoAnimationView extends ImageView {
     @Override
     protected void onDraw(Canvas canvas) {
         if (getWidth() == 0 || getHeight() == 0) return;
+        // Match the mark to the active app theme: white on dark, near-black on light.
+        paint.setColor(Theme.isCurrentThemeDark() ? 0xFFFFFFFF : 0xFF111111);
         float scale = Math.min(getWidth(), getHeight()) / 432f;
         canvas.save();
         canvas.translate((getWidth() - 432f * scale) / 2f, (getHeight() - 432f * scale) / 2f);
