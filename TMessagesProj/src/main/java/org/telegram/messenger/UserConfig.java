@@ -145,6 +145,12 @@ public class UserConfig extends BaseController {
     }
 
     public void saveConfig(boolean withFile) {
+        // Persist the authenticated user synchronously before scheduling the remaining
+        // configuration writes. Android may kill the process immediately after the task
+        // is swiped away; an idle-queue-only write can then be lost.
+        if (withFile) {
+            saveUserConfigImmediately();
+        }
         NotificationCenter.getInstance(currentAccount).doOnIdle(() -> {
             if (!configLoaded) {
                 return;
@@ -238,6 +244,31 @@ public class UserConfig extends BaseController {
                 }
             }
         });
+    }
+
+    private void saveUserConfigImmediately() {
+        if (!configLoaded) {
+            return;
+        }
+        synchronized (sync) {
+            try {
+                SharedPreferences.Editor editor = getPreferences().edit();
+                if (currentAccount == 0) {
+                    editor.putInt("selectedAccount", selectedAccount);
+                }
+                if (currentUser != null) {
+                    SerializedData data = new SerializedData();
+                    currentUser.serializeToStream(data);
+                    editor.putString("user", Base64.encodeToString(data.toByteArray(), Base64.DEFAULT));
+                    data.cleanup();
+                } else {
+                    editor.remove("user");
+                }
+                editor.commit();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
     }
 
     public static boolean isValidAccount(int num) {
