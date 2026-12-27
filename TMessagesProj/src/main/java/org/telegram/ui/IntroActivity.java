@@ -100,20 +100,19 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private final Object pagerHeaderTag = new Object(),
             pagerMessageTag = new Object();
 
-    // OwpenGram: each slide shows our own Lottie icon (res/raw/owpg_intro_*.json, from
-    // media/intro-slides) inside its page instead of Telegram's GL intro (Intro.* + EGLThread),
+        // media/intro-slides) inside its page instead of Telegram's GL intro (Intro.* + EGLThread),
     // whose TextureView is no longer attached, so the GL code below never runs. Icons by page
     // position (Page1, 2, 3, 5, 4, 6): logo, Fast, Open, Your Server, Private, All in One.
     // Timeline: frames 0..48 pop in once when the slide is shown, then 48..end loops.
-    private static final boolean OWPG_LOTTIE_ICONS = true;
-    private static final int OWPG_ICON_IDLE_START = 48;
-    private static final int[] OWPG_ICONS = {
+    private static final boolean RUGRAM_INTRO_ICONS = true;
+    private static final int RUGRAM_ICON_IDLE_START = 48;
+    private static final int[] RUGRAM_INTRO_ICONS_RES = {
             R.raw.owpg_intro_0_logo, R.raw.owpg_intro_1_fast, R.raw.owpg_intro_2_open,
             R.raw.owpg_intro_3_server, R.raw.owpg_intro_4_private, R.raw.owpg_intro_5_all_in_one
     };
-    private final Object pagerIconTag = new Object();
-    private final Runnable[] owpgIconLoops = new Runnable[OWPG_ICONS.length]; // strong refs: RLottieDrawable keeps a weak one
-    private int owpgPlayingPage = -1;
+    private final Object rugramPagerIconTag = new Object();
+    private final Runnable[] rugramIconLoops = new Runnable[RUGRAM_INTRO_ICONS_RES.length]; // strong refs: RLottieDrawable keeps a weak one
+    private int rugramPlayingPage = -1;
 
     private final int currentAccount = UserConfig.selectedAccount;
 
@@ -171,8 +170,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         return true;
     }
 
-    // OwpenGram: slide texts always from the app's own strings for the current language (they match
-    // our icons); a cached cloud pack still carries Telegram's slides ("Cloud-Based", ...).
+        // our icons); a cached cloud pack still carries Telegram's slides ("Cloud-Based", ...).
     // No brand rewrite: "Telegram" in Page5Message means Telegram.
     private void owpgUseBundledTexts() {
         final String[] titleKeys = {"Page1Title", "Page2Title", "Page3Title", "Page5Title", "Page4Title", "Page6Title"};
@@ -189,8 +187,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
     @Override
     public View createView(Context context) {
-        // Page 1 title is plain text again; the OwpenGram logo is shown as the big
-        // intro image (introLogoView) instead of the Telegram GL animation.
+                // intro image (introLogoView) instead of the Telegram GL animation.
         titles[0] = LocaleController.owpgGetBundledString("Page1Title", R.string.Page1Title);
 
 
@@ -284,15 +281,13 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         TextureView textureView = new TextureView(context);
         introTextureView = textureView;
         // Hide the GL surface (and its round logo plate) on page 0, so only the
-        // OwpenGram hexagon logo shows there with no round background behind it.
-        // It fades in as the user swipes to the feature pages (which keep it).
+                // It fades in as the user swipes to the feature pages (which keep it).
         textureView.setAlpha(0f);
-        if (!OWPG_LOTTIE_ICONS) { // not attached -> no surface -> no EGLThread
+        if (!RUGRAM_INTRO_ICONS) { // not attached -> no surface -> no EGLThread
             frameLayout2.addView(textureView, LayoutHelper.createFrame(ICON_WIDTH_DP, ICON_HEIGHT_DP, Gravity.CENTER));
         }
 
-        // Big OwpenGram logo shown on the first intro page (page 0). The Telegram GL
-        // logo is made transparent (see EGLThread.initGL), so this is the only logo
+                // logo is made transparent (see EGLThread.initGL), so this is the only logo
         // visible there. It fades out as the user swipes to the feature pages.
         introLogoView = new org.telegram.ui.Components.RuGramLogoAnimationView(context);
         introLogoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -574,29 +569,27 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         return null;
     }
 
-    // OwpenGram: the slide icon of a page, shown still at the first idle frame until its page is selected.
-    private RLottieImageView owpgCreateIcon(Context context, int position) {
+        private RLottieImageView createRuGramIntroIcon(Context context, int position) {
         RLottieImageView iconView = new RLottieImageView(context);
-        iconView.setTag(pagerIconTag);
-        RLottieDrawable drawable = new RLottieDrawable(OWPG_ICONS[position], dp(ICON_HEIGHT_DP), dp(ICON_HEIGHT_DP), true, null);
+        iconView.setTag(rugramPagerIconTag);
+        RLottieDrawable drawable = new RLottieDrawable(RUGRAM_INTRO_ICONS_RES[position], dp(ICON_HEIGHT_DP), dp(ICON_HEIGHT_DP), true, null);
         // Loop the idle part: just before the end jump back to its start (same picture as the last frame).
-        Runnable loop = () -> drawable.setCurrentFrame(OWPG_ICON_IDLE_START);
-        owpgIconLoops[position] = loop;
-        drawable.setOnFinishCallback(loop, Math.max(OWPG_ICON_IDLE_START + 1, drawable.getFramesCount() - 2));
-        drawable.setCurrentFrame(OWPG_ICON_IDLE_START);
+        Runnable loop = () -> drawable.setCurrentFrame(RUGRAM_ICON_IDLE_START);
+        rugramIconLoops[position] = loop;
+        drawable.setOnFinishCallback(loop, Math.max(RUGRAM_ICON_IDLE_START + 1, drawable.getFramesCount() - 2));
+        drawable.setCurrentFrame(RUGRAM_ICON_IDLE_START);
         iconView.setAnimation(drawable);
         return iconView;
     }
 
-    // OwpenGram: play the selected page's icon from the start (pop-in, then the idle loop); others stand still.
-    private void owpgSelectIcon(ViewGroup container, int position, View selectedPage) {
-        if (position == owpgPlayingPage) {
+        private void selectRuGramIntroIcon(ViewGroup container, int position, View selectedPage) {
+        if (position == rugramPlayingPage) {
             return;
         }
-        owpgPlayingPage = position;
+        rugramPlayingPage = position;
         for (int i = 0; i < container.getChildCount(); i++) {
             View page = container.getChildAt(i);
-            RLottieImageView iconView = page.findViewWithTag(pagerIconTag);
+            RLottieImageView iconView = page.findViewWithTag(rugramPagerIconTag);
             if (iconView == null || iconView.getAnimatedDrawable() == null) {
                 continue;
             }
@@ -606,7 +599,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 iconView.playAnimation();
             } else {
                 iconView.stopAnimation();
-                drawable.setCurrentFrame(OWPG_ICON_IDLE_START);
+                drawable.setCurrentFrame(RUGRAM_ICON_IDLE_START);
                 iconView.invalidate();
             }
         }
@@ -626,12 +619,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             TextView messageTextView = new TextView(container.getContext());
             messageTextView.setTag(pagerMessageTag);
             final View iconView;
-            if (OWPG_LOTTIE_ICONS && position == 0) {
+            if (RUGRAM_INTRO_ICONS && position == 0) {
                 ImageView rugramLogo = new org.telegram.ui.Components.RuGramLogoAnimationView(container.getContext());
                 rugramLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 iconView = rugramLogo;
-            } else if (OWPG_LOTTIE_ICONS && position < OWPG_ICONS.length) {
-                iconView = owpgCreateIcon(container.getContext(), position);
+            } else if (RUGRAM_INTRO_ICONS && position < RUGRAM_INTRO_ICONS_RES.length) {
+                iconView = createRuGramIntroIcon(container.getContext(), position);
             } else {
                 iconView = null;
             }
@@ -671,8 +664,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
             if (iconView != null) {
                 frameLayout.addView(iconView, LayoutHelper.createFrame(ICON_HEIGHT_DP, ICON_HEIGHT_DP));
-                if (position == owpgPlayingPage) {
-                    owpgPlayingPage = -1; // re-created page: replay it in setPrimaryItem
+                if (position == rugramPlayingPage) {
+                    rugramPlayingPage = -1; // re-created page: replay it in setPrimaryItem
                 }
             }
 
@@ -694,8 +687,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             super.setPrimaryItem(container, position, object);
             bottomPages.setCurrentPage(position);
             currentViewPagerPage = position;
-            if (OWPG_LOTTIE_ICONS) {
-                owpgSelectIcon(container, position, (View) object);
+            if (RUGRAM_INTRO_ICONS) {
+                selectRuGramIntroIcon(container, position, (View) object);
             }
         }
 
@@ -871,8 +864,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             loadTexture(R.drawable.intro_private_door, 19);
             loadTexture(R.drawable.intro_private_screw, 20);
             // Telegram logo (plane + sphere) is rendered transparent: the big intro
-            // logo on page 0 is the OwpenGram image (introLogoView) overlaid instead.
-            loadTexture(v -> Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888), 21);
+                        loadTexture(v -> Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888), 21);
             loadTexture(v -> Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888), 22);
             loadTexture(telegramMaskProvider, 23);
 
@@ -1089,8 +1081,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 lastButtonColor2 = buttonColor2;
                 startMessagingButtonBackground.setColors(new int[]{buttonColor1, buttonColor2});
             }
-            // OwpenGram: the intro shows the full-colour OwpenGram logo
-            // (introLogoView), not upstream's tinted telegram_logo span, so
+                        // (introLogoView), not upstream's tinted telegram_logo span, so
             // there is no logo to recolour here.
             fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
             if (switchLanguageTextView != null) {
