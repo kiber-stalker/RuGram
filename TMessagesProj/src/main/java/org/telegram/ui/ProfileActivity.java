@@ -261,6 +261,7 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.MediaActivity;
 import org.telegram.ui.Components.MessagePrivateSeenView;
 import org.telegram.ui.Components.ProfileBackdrop;
+import org.telegram.ui.Components.RuGramModeratorBadgeDrawable;
 import org.telegram.ui.Components.ProfileActionsView;
 import org.telegram.ui.Components.ProfileButtonsGlass;
 import org.telegram.ui.Components.ProfileGalleryBlurView;
@@ -387,6 +388,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable botVerificationDrawable;
     private Drawable verifiedCheckDrawable;
     private CrossfadeDrawable verifiedCrossfadeDrawable;
+    private RuGramModeratorBadgeDrawable moderatorBadgeDrawable;
+    private ValueAnimator moderatorBadgeAnimator;
+    private boolean moderatorBadgeAnimationPlayed;
     private CrossfadeDrawable premiumCrossfadeDrawable;
     private ScamDrawable scamDrawable;
     private UndoView undoView;
@@ -12165,6 +12169,26 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return verifiedCrossfadeDrawable;
     }
 
+    private RuGramModeratorBadgeDrawable getModeratorBadgeDrawable() {
+        if (moderatorBadgeDrawable == null) {
+            moderatorBadgeDrawable = new RuGramModeratorBadgeDrawable(getVerifiedCrossfadeDrawable());
+        }
+        return moderatorBadgeDrawable;
+    }
+
+    private void animateModeratorBadge(boolean entrance) {
+        if (moderatorBadgeAnimator != null) {
+            moderatorBadgeAnimator.cancel();
+        }
+        RuGramModeratorBadgeDrawable badge = getModeratorBadgeDrawable();
+        badge.setScale(entrance ? 0.62f : 1f);
+        moderatorBadgeAnimator = ValueAnimator.ofFloat(entrance ? 0.62f : 1f, entrance ? 1.12f : 1.2f, 1f);
+        moderatorBadgeAnimator.setDuration(entrance ? 420 : 300);
+        moderatorBadgeAnimator.setInterpolator(new OvershootInterpolator(1.25f));
+        moderatorBadgeAnimator.addUpdateListener(animation -> badge.setScale((float) animation.getAnimatedValue()));
+        moderatorBadgeAnimator.start();
+    }
+
     private Drawable getPremiumCrossfadeDrawable() {
         if (premiumCrossfadeDrawable == null) {
             premiumStarDrawable = ContextCompat.getDrawable(getParentActivity(), R.drawable.msg_premium_liststar).mutate();
@@ -12492,29 +12516,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable2(moderator ? null : getVerifiedCrossfadeDrawable());
                     nameTextViewRightDrawable2ContentDescription = moderator ? null : LocaleController.getString(R.string.AccDescrVerified);
                     if (moderator) {
-                        nameTextView.setRightDrawable(getVerifiedCrossfadeDrawable());
+                        nameTextView.setRightDrawable(getModeratorBadgeDrawable());
+                        if (!moderatorBadgeAnimationPlayed) {
+                            moderatorBadgeAnimationPlayed = true;
+                            animateModeratorBadge(true);
+                        }
                         nameTextView.setRightDrawableOnClick(v -> {
                             if (nameTextView != null) {
                                 nameTextView.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
-                                final float baseScaleX = nameTextView.getScaleX();
-                                final float baseScaleY = nameTextView.getScaleY();
-                                nameTextView.animate().cancel();
-                                nameTextView.animate()
-                                        .scaleX(baseScaleX * 1.16f)
-                                        .scaleY(baseScaleY * 1.16f)
-                                        .setDuration(130)
-                                        .setInterpolator(new AccelerateInterpolator())
-                                        .withEndAction(() -> {
-                                            if (nameTextView != null) {
-                                                nameTextView.animate()
-                                                        .scaleX(baseScaleX)
-                                                        .scaleY(baseScaleY)
-                                                        .setDuration(240)
-                                                        .setInterpolator(new DecelerateInterpolator())
-                                                        .start();
-                                            }
-                                        })
-                                        .start();
+                                animateModeratorBadge(false);
                             }
                             Toast.makeText(getParentActivity(), R.string.ModeratorTooltip, Toast.LENGTH_SHORT).show();
                         });
