@@ -582,7 +582,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
 
             try {
-                if (savedInstanceState != null) {
+                // For signed-out accounts the welcome flow must remain the first screen.
+                // Do not restore a stale fragment over IntroActivity after process recreation.
+                if (UserConfig.getInstance(currentAccount).isClientActivated() && savedInstanceState != null) {
                     String fragmentName = savedInstanceState.getString("fragment");
                     if (fragmentName != null) {
                         Bundle args = savedInstanceState.getBundle("args");
