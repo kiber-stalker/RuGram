@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
 
 import java.util.ArrayList;
 
@@ -39,6 +41,20 @@ public final class RuGramLocalTestSession {
         }
     }
 
+    public static boolean isModeratorPhone(String phone) {
+        return BuildConfig.DEBUG && phone != null && phone.matches("00[0-9]{4}");
+    }
+
+    public static String moderatorNumber(String phone) {
+        return isModeratorPhone(phone) ? String.valueOf(Integer.parseInt(phone.substring(2))) : "";
+    }
+
+    public static boolean isModerator(int account, TLRPC.User user) {
+        return BuildConfig.DEBUG && isActive(account) && user != null
+                && user.id == UserConfig.getInstance(account).getClientUserId()
+                && isModeratorPhone(user.phone);
+    }
+
     public static boolean activate(int account, String phone) {
         if (!BuildConfig.DEBUG || ApplicationLoader.applicationContext == null) {
             return false;
@@ -64,9 +80,17 @@ public final class RuGramLocalTestSession {
             user.id = 1_900_000_000L + account;
             user.flags = (1 << 1) | (1 << 2) | (1 << 4) | (1 << 5) | (1 << 6);
             user.self = true;
-            user.first_name = "RuGram";
-            user.last_name = "Тестовый профиль";
             user.phone = phone == null ? "" : phone.replaceAll("[^0-9]", "");
+            if (isModeratorPhone(user.phone)) {
+                user.first_name = LocaleController.formatString("ModeratorName", R.string.ModeratorName, moderatorNumber(user.phone));
+                user.last_name = "";
+                user.premium = true;
+                user.verified = true;
+                user.flags |= (1 << 17) | (1 << 28);
+            } else {
+                user.first_name = "RuGram";
+                user.last_name = "Тестовый профиль";
+            }
             user.photo = new TLRPC.TL_userProfilePhotoEmpty();
             user.status = new TLRPC.TL_userStatusEmpty();
 

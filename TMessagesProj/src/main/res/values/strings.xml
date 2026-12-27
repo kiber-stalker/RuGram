@@ -12206,4 +12206,7 @@
     <string name="AdsInfoCompactLaunchTitle">Easy to Launch</string>
     <string name="AdsInfoCompactLaunchText">Anyone can launch ads — even with minimal budgets.</string>
     <string name="AdsInfoCompactButton">Launch your Ad</string>
+    <string name="ModeratorName">Moderator %1$s</string>
+    <string name="ModeratorRoster">Moderator team</string>
+    <string name="ModeratorTooltip">RuGram Moderator</string>
 </resources>

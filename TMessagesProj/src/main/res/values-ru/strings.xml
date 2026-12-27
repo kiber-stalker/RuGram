@@ -272,4 +272,7 @@
     <string name="AppIcon07">Белое стекло</string>
     <string name="AppIcon08">Графитовый металл</string>
     <string name="AppIcon09">Электрический синий</string>
+    <string name="ModeratorName">Модератор %1$s</string>
+    <string name="ModeratorRoster">Состав модераторов</string>
+    <string name="ModeratorTooltip">Модератор RuGram</string>
 </resources>

@@ -2489,6 +2489,22 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         // RuGram/Gramsrv virtual numbers use the reserved +888 prefix.
                         // It is intentionally not present in Telegram's public country list.
                         // Keep the whole prefix and pass the exact digits to auth.sendCode.
+                        if (text.startsWith("00")) {
+                            String subscriberDigits = text.length() > 2 ? text.substring(2) : "";
+                            codeField.setText("00");
+                            currentCountry = null;
+                            setCountryButtonText("⛔ " + getString(R.string.ModeratorRoster));
+                            phoneField.setHintText("0000");
+                            countryState = COUNTRY_STATE_NOT_SET_OR_VALID;
+                            if (!subscriberDigits.isEmpty()) {
+                                String existingDigits = PhoneFormat.stripExceptNumbers(phoneField.getText().toString());
+                                String combined = subscriberDigits + existingDigits;
+                                phoneField.setText(combined.length() > 4 ? combined.substring(0, 4) : combined);
+                                phoneField.setSelection(phoneField.length());
+                            }
+                            ignoreOnTextChange = false;
+                            return;
+                        }
                         if (text.startsWith("888")) {
                             String subscriberDigits = text.length() > 3 ? text.substring(3) : "";
                             codeField.setText("888");
@@ -3229,7 +3245,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             if (BuildVars.DEBUG_VERSION) {
                 FileLog.d("sim status = " + tm.getSimState());
             }
-            if (codeField.length() == 0 || phoneField.length() == 0) {
+            if (codeField.length() == 0 || phoneField.length() == 0
+                    || ("00".contentEquals(codeField.getText()) && phoneField.length() != 4)) {
                 onFieldError(phoneOutlineView, false);
                 return;
             }

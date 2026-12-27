@@ -12147,7 +12147,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (verifiedCrossfadeDrawable == null) {
             verifiedDrawable = Theme.profile_verifiedDrawable.getConstantState().newDrawable().mutate();
             verifiedCheckDrawable = Theme.profile_verifiedCheckDrawable.getConstantState().newDrawable().mutate();
-            if (peerColor != null) {
+            if (RuGramLocalTestSession.isModerator(currentAccount, getMessagesController().getUser(userId))) {
+                verifiedDrawable.setColorFilter(Color.parseColor("#22C55E"), PorterDuff.Mode.MULTIPLY);
+                verifiedCheckDrawable.setColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY);
+            } else if (peerColor != null) {
                 int color = Theme.adaptHSV(peerColor.hasColor6(Theme.isCurrentThemeDark()) ? peerColor.getColor5() : peerColor.getColor3(), +.1f, Theme.isCurrentThemeDark() ? -.1f : -.08f);
                 verifiedDrawable.setColorFilter(AndroidUtilities.getOffsetColor(color, getThemedColor(Theme.key_player_actionBarTitle), mediaHeaderAnimationProgress, 1.0f), PorterDuff.Mode.MULTIPLY);
                 color = Color.WHITE;
@@ -12484,15 +12487,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable2(getScamDrawable(user.scam ? 0 : 1));
                     nameTextViewRightDrawable2ContentDescription = LocaleController.getString(R.string.ScamMessage);
                 } else if (user.verified) {
-                    nameTextView.setRightDrawable2(getVerifiedCrossfadeDrawable());
-                    nameTextViewRightDrawable2ContentDescription = LocaleController.getString(R.string.AccDescrVerified);
+                    boolean moderator = RuGramLocalTestSession.isModerator(currentAccount, user);
+                    nameTextView.setRightDrawable2(moderator ? null : getVerifiedCrossfadeDrawable());
+                    nameTextViewRightDrawable2ContentDescription = moderator ? null : LocaleController.getString(R.string.AccDescrVerified);
+                    if (moderator) {
+                        nameTextView.setRightDrawable(getVerifiedCrossfadeDrawable());
+                        nameTextView.setRightDrawableOnClick(v -> android.widget.Toast.makeText(getParentActivity(), R.string.ModeratorTooltip, android.widget.Toast.LENGTH_SHORT).show());
+                    }
                 } else {
                     nameTextView.setRightDrawable2(null);
                     nameTextViewRightDrawable2ContentDescription = null;
+                    nameTextView.setRightDrawableOnClick(null);
                 }
                 // OwpenGram: a verified user shows only the verification check (no premium star / emoji status)
                 if (user.verified && !user.scam && !user.fake) {
-                    nameTextView.setRightDrawable(null);
+                    if (!RuGramLocalTestSession.isModerator(currentAccount, user)) {
+                        nameTextView.setRightDrawable(null);
+                    }
                     nameTextViewRightDrawableContentDescription = null;
                 } else if (user != null && !MessagesController.isSupportUser(user) && DialogObject.getEmojiStatusDocumentId(emojiStatus) != 0) {
                     rightIconIsStatus = true;

@@ -28,6 +28,9 @@ import android.text.TextUtils;
 import androidx.core.graphics.ColorUtils;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.RuGramLocalTestSession;
+import androidx.core.content.ContextCompat;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLog;
@@ -221,6 +224,11 @@ public class AvatarDrawable extends Drawable {
     public void setInfo(int currentAccount, TLRPC.User user) {
         if (user != null) {
             setInfo(user.id, user.first_name, user.last_name, null, user != null && user.color != null ? UserObject.getColorId(user) : null, UserObject.getPeerColorForAvatar(currentAccount, user));
+            if (RuGramLocalTestSession.isModerator(currentAccount, user) && ApplicationLoader.applicationContext != null) {
+                customIconDrawable = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.rugram_logo_foreground);
+            } else {
+                customIconDrawable = null;
+            }
             drawDeleted = UserObject.isDeleted(user);
         }
     }
