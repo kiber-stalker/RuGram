@@ -34,7 +34,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -6242,7 +6241,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         if (moderatorBadgeAnimator != null) {
             moderatorBadgeAnimator.cancel();
         }
-        moderatorBadgeAnimator = ValueAnimator.ofFloat(from, to);
+        moderatorBadgeAnimator = ValueAnimator.ofFloat(from, to, 1f);
         moderatorBadgeAnimator.setDuration(duration);
         moderatorBadgeAnimator.setInterpolator(new OvershootInterpolator(1.35f));
         moderatorBadgeAnimator.addUpdateListener(animation -> {
