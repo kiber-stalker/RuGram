@@ -123,8 +123,8 @@
             android:enabled="true"
             android:name="org.telegram.messenger.DefaultIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/rugram_icon"
-            android:roundIcon="@mipmap/rugram_icon_round"
+            android:icon="@mipmap/rugram_icon_1"
+            android:roundIcon="@mipmap/rugram_icon_1"
             android:exported="true">
 
             <intent-filter>
@@ -139,8 +139,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.VintageIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/owpg_icon_dark_launcher"
-            android:roundIcon="@mipmap/owpg_icon_dark_launcher_round"
+            android:icon="@mipmap/rugram_icon_2"
+            android:roundIcon="@mipmap/rugram_icon_2"
             android:exported="true">
 
             <intent-filter>
@@ -155,8 +155,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.AquaIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@mipmap/rugram_icon_3"
+            android:roundIcon="@mipmap/rugram_icon_3"
             android:exported="true">
 
             <intent-filter>
@@ -171,8 +171,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.PremiumIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@mipmap/rugram_icon_4"
+            android:roundIcon="@mipmap/rugram_icon_4"
             android:exported="true">
 
             <intent-filter>
@@ -187,8 +187,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.TurboIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@mipmap/rugram_icon_5"
+            android:roundIcon="@mipmap/rugram_icon_5"
             android:exported="true">
 
             <intent-filter>
@@ -203,8 +203,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.NoxIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@mipmap/rugram_icon_6"
+            android:roundIcon="@mipmap/rugram_icon_6"
             android:exported="true">
 
             <intent-filter>
@@ -317,6 +317,51 @@
                 android:name="com.google.mlkit.vision.DEPENDENCIES"
                 android:value="subject_segment" />
         </activity>
+        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.SevenIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/rugram_icon_7"
+            android:roundIcon="@mipmap/rugram_icon_7"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.EightIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/rugram_icon_8"
+            android:roundIcon="@mipmap/rugram_icon_8"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.NineIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/rugram_icon_9"
+            android:roundIcon="@mipmap/rugram_icon_9"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
         <activity-alias
             android:name="org.telegram.ui.CallsActivity"
             android:targetActivity="org.telegram.ui.LaunchActivity"
